@@ -9,10 +9,11 @@
       packages.${system}.default = pkgs.python3Packages.buildPythonPackage {
         pname = "CLAP";
         version = "0.1.0";
-        pyproject = true;
+        format = "setuptools";
         src = ./.;
         build-system = [ pkgs.python3Packages.setuptools ];
-        dependencies = with pkgs.python3Packages; [ torch torchaudio transformers numpy soundfile librosa ftfy webdataset wandb scipy scikit-learn pandas h5py tqdm regex ];
+        dependencies = with pkgs.python3Packages; [ torch torchaudio transformers numpy soundfile librosa torchlibrosa ftfy webdataset wandb scipy scikit-learn pandas h5py tqdm regex torchvision wget progressbar ];
+        
         pythonRelaxDeps = true;
         doCheck = false;
       };
