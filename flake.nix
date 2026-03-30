@@ -1,10 +1,6 @@
 {
-  description = "Nix flake for CLAP (upstream: LAION-AI/CLAP)";
-
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  };
-
+  description = "Nix flake for CLAP";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   outputs = { self, nixpkgs }:
     let
       system = "x86_64-linux";
@@ -12,17 +8,13 @@
     in {
       packages.${system}.default = pkgs.python3Packages.buildPythonPackage {
         pname = "CLAP";
-        version = "pyproject.toml:1.1.6";
+        version = "0.1.0";
         pyproject = true;
         src = ./.;
         build-system = [ pkgs.python3Packages.setuptools ];
-        dependencies = with pkgs.python3Packages; [ torch ];
+        dependencies = with pkgs.python3Packages; [ torch torchaudio transformers numpy soundfile librosa ftfy webdataset wandb scipy scikit-learn pandas h5py tqdm regex ];
         pythonRelaxDeps = true;
         doCheck = false;
-      };
-
-      devShells.${system}.default = pkgs.mkShell {
-        buildInputs = [ (pkgs.python3.withPackages (ps: with ps; [ torch ])) ];
       };
     };
 }
